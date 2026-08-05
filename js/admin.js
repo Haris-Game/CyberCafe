@@ -1,19 +1,31 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Defined Admin Accounts
+    // Defined Admin Accounts
     const validAdmins = [
-        { username: "Haris8", password: "Haris@107" },
         { username: "Haris1", password: "Haris@107" },
-        { username: "Haris2", password: "Haris@107" }
+        { username: "Haris2", password: "Haris@107" },
+        { username: "Haris3", password: "Haris@107" },
+        { username: "Haris4", password: "Haris@107" },
+        { username: "Haris5", password: "Haris@107" },
+        { username: "Haris6", password: "Haris@107" },
+        { username: "Haris7", password: "Haris@107" },
+        { username: "Haris8", password: "Haris@107" }
     ];
 
-    // Seed default sample bookings if storage key doesn't exist yet
+    // Seed default bookings if empty
     if (localStorage.getItem('cyberCafeBookings') === null) {
         const defaultBookings = [
             { id: 1, station: "PC-01", customer: "Alex Johnson", zone: "Pro Gaming Arena", time: "14:00 - 17:00", status: "Active" },
-            { id: 2, station: "PC-03", customer: "Sarah Smith", zone: "Private Work Booth", time: "15:30 - 18:30", status: "Active" },
-            { id: 3, station: "PC-06", customer: "Michael Brown", zone: "Standard PC", time: "16:00 - 17:00", status: "Reserved" }
+            { id: 2, station: "PC-03", customer: "Sarah Smith", zone: "Private Work Booth", time: "15:30 - 18:30", status: "Active" }
         ];
         localStorage.setItem('cyberCafeBookings', JSON.stringify(defaultBookings));
+    }
+
+    // Seed default contact messages if empty
+    if (localStorage.getItem('cyberCafeMessages') === null) {
+        const defaultMessages = [
+            { id: 1, name: "David Lee", email: "david@example.com", subject: "LAN Party Reservation", message: "Hey, do you support private 10-man tournament setups?", date: "08/05/2026 14:20" }
+        ];
+        localStorage.setItem('cyberCafeMessages', JSON.stringify(defaultMessages));
     }
 
     // DOM Elements
@@ -25,18 +37,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const errorMsg = document.getElementById('login-error');
     const loggedAdminName = document.getElementById('logged-admin-name');
     const logoutBtn = document.getElementById('logout-btn');
-    const tableBody = document.querySelector('.admin-table tbody');
+    const bookingsTableBody = document.querySelector('.admin-table tbody');
+    const messagesTableBody = document.querySelector('#contact-messages-table tbody');
 
-    // Render bookings table
+    // 1. Render Bookings Table
     function renderBookings() {
-        if (!tableBody) return;
+        if (!bookingsTableBody) return;
 
         const bookings = JSON.parse(localStorage.getItem('cyberCafeBookings')) || [];
-        tableBody.innerHTML = '';
+        bookingsTableBody.innerHTML = '';
 
-        // Check if there are no booked PCs
         if (bookings.length === 0) {
-            tableBody.innerHTML = `
+            bookingsTableBody.innerHTML = `
                 <tr>
                     <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-secondary); font-weight: 500;">
                         There is not anything booked Right Now
@@ -46,7 +58,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Render rows when bookings exist
         bookings.forEach(booking => {
             const row = document.createElement('tr');
             const statusClass = booking.status.toLowerCase() === 'active' ? 'active' : 'pending';
@@ -59,10 +70,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 <td><span class="status ${statusClass}">${booking.status}</span></td>
                 <td><button class="btn-sm action-btn" data-id="${booking.id}">End Session</button></td>
             `;
-            tableBody.appendChild(row);
+            bookingsTableBody.appendChild(row);
         });
 
-        // Add click listeners to action buttons
         document.querySelectorAll('.action-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 const bookingId = parseInt(e.target.getAttribute('data-id'));
@@ -71,7 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Function to end/remove booking from Admin panel
     function removeBooking(id) {
         let bookings = JSON.parse(localStorage.getItem('cyberCafeBookings')) || [];
         bookings = bookings.filter(b => b.id !== id);
@@ -79,7 +88,54 @@ document.addEventListener('DOMContentLoaded', () => {
         renderBookings();
     }
 
-    // Check auth status
+    // 2. Render Contact Messages Table
+    function renderMessages() {
+        if (!messagesTableBody) return;
+
+        const messages = JSON.parse(localStorage.getItem('cyberCafeMessages')) || [];
+        messagesTableBody.innerHTML = '';
+
+        if (messages.length === 0) {
+            messagesTableBody.innerHTML = `
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-secondary); font-weight: 500;">
+                        No contact inquiries right now.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        messages.forEach(msg => {
+            const row = document.createElement('tr');
+
+            row.innerHTML = `
+                <td>${msg.date}</td>
+                <td>${msg.name}</td>
+                <td><a href="mailto:${msg.email}" style="color: var(--accent-cyan); text-decoration: none;">${msg.email}</a></td>
+                <td>${msg.subject}</td>
+                <td style="max-width: 250px; white-space: normal;">${msg.message}</td>
+                <td><button class="btn-sm delete-msg-btn" data-id="${msg.id}">Dismiss</button></td>
+            `;
+            messagesTableBody.appendChild(row);
+        });
+
+        document.querySelectorAll('.delete-msg-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const msgId = parseInt(e.target.getAttribute('data-id'));
+                removeMessage(msgId);
+            });
+        });
+    }
+
+    function removeMessage(id) {
+        let messages = JSON.parse(localStorage.getItem('cyberCafeMessages')) || [];
+        messages = messages.filter(m => m.id !== id);
+        localStorage.setItem('cyberCafeMessages', JSON.stringify(messages));
+        renderMessages();
+    }
+
+    // Auth Status Checker
     function checkAuthStatus() {
         const activeAdmin = sessionStorage.getItem('activeAdmin');
 
@@ -89,6 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (logoutBtn) logoutBtn.style.display = 'inline-block';
             if (loggedAdminName) loggedAdminName.textContent = activeAdmin;
             renderBookings();
+            renderMessages();
         } else {
             loginSection.style.display = 'block';
             dashboardSection.style.display = 'none';
@@ -96,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Login Form Event Handler
+    // Login Form Handler
     if (loginForm) {
         loginForm.addEventListener('submit', (e) => {
             e.preventDefault();
@@ -127,6 +184,5 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Initial load check
     checkAuthStatus();
 });
