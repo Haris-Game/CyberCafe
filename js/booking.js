@@ -7,6 +7,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const zoneSelect = document.getElementById('zone');
     const bookingForm = document.getElementById('booking-form');
 
+    // ⚡ UPDATE THIS WITH YOUR ACTIVE NGROK URL
+    const BACKEND_API_URL = 'https://angriness-theft-boggle.ngrok-free.dev/api/book-pc';
+
     const zoneRates = {
         gaming: 8,
         workstation: 12,
@@ -41,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (durationInput) durationInput.addEventListener('input', calculatePrice);
 
     if (bookingForm) {
-        bookingForm.addEventListener('submit', (e) => {
+        bookingForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
             if (!selectedSeatInput || !selectedSeatInput.value) {
@@ -58,6 +61,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const selectedZoneText = zoneSelect ? zoneSelect.options[zoneSelect.selectedIndex].text : 'Standard PC';
             const duration = durationInput ? durationInput.value : '1';
             const station = selectedSeatInput.value;
+            const email = document.getElementById('email') ? document.getElementById('email').value : '';
+            const phone = document.getElementById('phone') ? document.getElementById('phone').value : '';
+            const date = document.getElementById('date') ? document.getElementById('date').value : '';
+            const time = document.getElementById('time') ? document.getElementById('time').value : '';
 
             const now = new Date();
             const startTime = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
@@ -69,18 +76,50 @@ document.addEventListener('DOMContentLoaded', () => {
                 id: Date.now(),
                 station: station,
                 customer: customerName,
+                email: email,
+                phone: phone,
                 zone: selectedZoneText,
-                time: timeRange,
+                date: date,
+                time: time || timeRange,
+                duration: duration,
                 status: 'Reserved'
             };
 
+            // Save to browser LocalStorage (For Admin Portal)
             const existingBookings = JSON.parse(localStorage.getItem('cyberCafeBookings')) || [];
             existingBookings.unshift(newBooking);
             localStorage.setItem('cyberCafeBookings', JSON.stringify(existingBookings));
 
-            // Custom fancy popup
-            showCustomAlert(`Reservation confirmed for ${station}! It has been dispatched to the Admin Portal.`, 'Booking Confirmed');
-            
+            // Send Booking Data to Node.js Backend (server.js via Ngrok)
+            try {
+                const response = await fetch(BACKEND_API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'ngrok-skip-browser-warning': 'true'
+                    },
+                    body: JSON.stringify({
+                        fullname: customerName,
+                        email: email,
+                        phone: phone,
+                        zone: selectedZoneText,
+                        date: date,
+                        time: time || timeRange,
+                        duration: duration,
+                        selected_seat: station
+                    })
+                });
+
+                const data = await response.json();
+                console.log('Backend sync successful:', data);
+
+                showCustomAlert(data.message || `Reservation confirmed for ${station}! Dispatched to Admin Portal.`, 'Booking Confirmed');
+            } catch (error) {
+                console.warn('Backend sync failed, saved locally instead:', error);
+                showCustomAlert(`Reservation confirmed for ${station}! (Offline Mode)`, 'Booking Confirmed');
+            }
+
+            // Reset form state
             bookingForm.reset();
             if (summarySeat) summarySeat.textContent = 'None selected';
             if (summaryPrice) summaryPrice.textContent = '$0.00';
