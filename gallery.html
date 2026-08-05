@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Cyber Cafe</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="assets/icons/gaming.svg" alt="Cyber Cafe Logo" class="logo">
+            </a>
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="booking.html">Book PC</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="admin.html" class="admin-link">Admin Portal</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="theme-toggle-btn" class="theme-btn">🌙 Dark Mode</button>
+            <a href="booking.html" class="btn btn-primary">Book Now</a>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-header">
+            <h1>Our Gallery</h1>
+            <p>Take a virtual tour of our gaming rigs, private pods, tournament arena, and cafe lounge.</p>
+        </section>
+
+        <section class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">All Photos</button>
+            <button class="filter-btn" data-filter="gaming">Gaming Arena</button>
+            <button class="filter-btn" data-filter="booths">Private Booths</button>
+            <button class="filter-btn" data-filter="tournaments">Tournaments</button>
+            <button class="filter-btn" data-filter="cafe">Cafe & Snacks</button>
+        </section>
+
+        <section class="gallery-container">
+            
+            <div class="gallery-item" data-category="gaming">
+                <img src="https://picsum.photos/600/400?random=1" alt="Pro Gaming Rigs">
+                <div class="overlay">
+                    <h3>Pro Gaming Arena</h3>
+                    <p>240Hz monitors & RTX 4090 powered rigs</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="booths">
+                <img src="https://picsum.photos/600/400?random=2" alt="Private Work Booth">
+                <div class="overlay">
+                    <h3>Private Work Pod</h3>
+                    <p>Dual 4K displays with noise-canceling acoustics</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="tournaments">
+                <img src="https://picsum.photos/600/400?random=3" alt="Esports Tournament Stage">
+                <div class="overlay">
+                    <h3>Weekend LAN Tournament</h3>
+                    <p>Local esports competitions held every month</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="cafe">
+                <img src="https://picsum.photos/600/400?random=4" alt="Espresso Bar">
+                <div class="overlay">
+                    <h3>Cyber Cafe Bar</h3>
+                    <p>Freshly brewed espresso & gourmet snacks</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="gaming">
+                <img src="https://picsum.photos/600/400?random=5" alt="RGB Gaming Setup">
+                <div class="overlay">
+                    <h3>RGB Custom Rigs</h3>
+                    <p>Top-tier mechanical keyboards & gaming peripherals</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="booths">
+                <img src="https://picsum.photos/600/400?random=6" alt="Streaming Studio">
+                <div class="overlay">
+                    <h3>Creator Studio</h3>
+                    <p>Dedicated workstation setups for content creation</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="tournaments">
+                <img src="https://picsum.photos/600/400?random=7" alt="Esports Trophy & Stage">
+                <div class="overlay">
+                    <h3>Championship Stage</h3>
+                    <p>Where champions battle for grand prizes</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="cafe">
+                <img src="https://picsum.photos/600/400?random=8" alt="Lounge Area">
+                <div class="overlay">
+                    <h3>Chilling & Snack Lounge</h3>
+                    <p>Unwind with friends between gaming sessions</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="cta-banner">
+            <h2>Like What You See?</h2>
+            <p>Reserve your preferred PC station today and experience ultimate performance.</p>
+            <a href="booking.html" class="btn btn-primary">Book Your Station Now</a>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>Cyber Cafe</h3>
+                <p>Your ultimate portal for gaming, working, and connecting.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="pricing.html">Pricing Plans</a></li>
+                    <li><a href="booking.html">Book a Seat</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                <p>📍 123 Tech Avenue, Suite 100</p>
+                <p>📞 +1 (555) 019-2834</p>
+                <p>✉️ harisgamerz40@cybercafe.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Cyber Cafe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/gallery.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

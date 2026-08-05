@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a PC - Cyber Cafe</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="assets/icons/gaming.svg" alt="Cyber Cafe Logo" class="logo">
+            </a>
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="booking.html" class="active">Book PC</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="admin.html" class="admin-link">Admin Portal</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="theme-toggle-btn" class="theme-btn">🌙 Dark Mode</button>
+            <a href="booking.html" class="btn btn-primary">Book Now</a>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-header">
+            <h1>Reserve Your Workstation</h1>
+            <p>Select your preferred zone, date, and PC station to lock in your session.</p>
+        </section>
+
+        <section class="booking-container">
+            <form id="booking-form" class="booking-form">
+                
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="full-name" name="fullname" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+1 234 567 8900" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="zone">Select Zone</label>
+                    <select id="zone" name="zone" required>
+                        <option value="" disabled selected>-- Select Zone --</option>
+                        <option value="gaming">Pro Gaming Arena (RTX 4090)</option>
+                        <option value="workstation">Private Work Booth (Dual 4K)</option>
+                        <option value="standard">Standard Web Surfing PC</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Booking Date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Start Time</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">Duration (Hours)</label>
+                        <input type="number" id="duration" name="duration" min="1" max="12" value="1" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Your PC Station</label>
+                    <p class="sub-label">Green = Available | Red = Booked | Blue = Selected</p>
+                    
+                    <div id="seat-map" class="seat-map">
+                        <div class="seat available" data-seat="PC-01">PC-01</div>
+                        <div class="seat available" data-seat="PC-02">PC-02</div>
+                        <div class="seat occupied" data-seat="PC-03">PC-03</div>
+                        <div class="seat available" data-seat="PC-04">PC-04</div>
+                        <div class="seat available" data-seat="PC-05">PC-05</div>
+                        <div class="seat occupied" data-seat="PC-06">PC-06</div>
+                        <div class="seat available" data-seat="PC-07">PC-07</div>
+                        <div class="seat available" data-seat="PC-08">PC-08</div>
+                    </div>
+                    <input type="hidden" id="selected-seat" name="selected-seat" required>
+                </div>
+
+                <div class="booking-summary">
+                    <h3>Booking Summary</h3>
+                    <p>Station: <span id="summary-seat">None selected</span></p>
+                    <p>Total Estimated Cost: <span id="summary-price">$0.00</span></p>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Confirm Reservation</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>Cyber Cafe</h3>
+                <p>Your ultimate portal for gaming, working, and connecting.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="pricing.html">Pricing Plans</a></li>
+                    <li><a href="booking.html">Book a Seat</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                <p>📍 123 Tech Avenue, Suite 100</p>
+                <p>📞 +1 (555) 019-2834</p>
+                <p>✉️ harisgamerz40@cybercafe.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Cyber Cafe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

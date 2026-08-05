@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Cyber Cafe</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="assets/icons/gaming.svg" alt="Cyber Cafe Logo" class="logo">
+            </a>
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="booking.html">Book PC</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html" class="active">Contact</a>
+            <a href="admin.html" class="admin-link">Admin Portal</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="theme-toggle-btn" class="theme-btn">🌙 Dark Mode</button>
+            <a href="booking.html" class="btn btn-primary">Book Now</a>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-header">
+            <h1>Get in Touch</h1>
+            <p>Have a question, feedback, or custom booking request? Send us a message or visit us in person.</p>
+        </section>
+
+        <section class="contact-container">
+            <div class="contact-info">
+                <h2>Contact Information</h2>
+                <p>Feel free to reach out to our support team 24/7. We’re always here to help you get the best experience.</p>
+                
+                <div class="info-item">
+                    <h4>📍 Location</h4>
+                    <p>123 Tech Avenue, Suite 100, Cityville</p>
+                </div>
+                
+                <div class="info-item">
+                    <h4>📞 Phone</h4>
+                    <p>+1 (555) 019-2834</p>
+                </div>
+                
+                <div class="info-item">
+                    <h4>✉️ Email</h4>
+                    <p>harisgamerz40@cybercafe.com</p>
+                </div>
+
+                <div class="info-item">
+                    <h4>⏰ Hours of Operation</h4>
+                    <p>Open 24 Hours a Day, 7 Days a Week</p>
+                </div>
+            </div>
+
+            <form id="contact-form" class="contact-form">
+                <h2>Send Us a Message</h2>
+                
+                <div class="form-group">
+                    <label for="contact-name">Your Name</label>
+                    <input type="text" id="contact-name" name="name" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-email">Your Email</label>
+                    <input type="email" id="contact-email" name="email" placeholder="john@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-subject">Subject</label>
+                    <input type="text" id="contact-subject" name="subject" placeholder="General Inquiry / LAN Event" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>Cyber Cafe</h3>
+                <p>Your ultimate portal for gaming, working, and connecting.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="pricing.html">Pricing Plans</a></li>
+                    <li><a href="booking.html">Book a Seat</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                <p>📍 123 Tech Avenue, Suite 100</p>
+                <p>📞 +1 (555) 019-2834</p>
+                <p>✉️ harisgamerz40@cybercafe.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Cyber Cafe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
