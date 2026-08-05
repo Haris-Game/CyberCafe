@@ -1,6 +1,5 @@
 // Fancy Theme-Adaptive Custom Alert Function
 function showCustomAlert(message, title = "Cyber Cafe") {
-    // Check if modal already exists in DOM, else create it
     let overlay = document.getElementById('custom-alert-overlay');
     
     if (!overlay) {
@@ -17,7 +16,6 @@ function showCustomAlert(message, title = "Cyber Cafe") {
         `;
         document.body.appendChild(overlay);
 
-        // Close listeners
         const closeBtn = overlay.querySelector('#custom-modal-close');
         closeBtn.addEventListener('click', () => {
             overlay.classList.remove('active');
@@ -30,13 +28,12 @@ function showCustomAlert(message, title = "Cyber Cafe") {
         });
     }
 
-    // Set dynamic text and show modal
     document.getElementById('custom-modal-title').textContent = title;
     document.getElementById('custom-modal-msg').textContent = message;
     overlay.classList.add('active');
 }
 
-// Global App Initialization
+// Global App Functionality
 document.addEventListener('DOMContentLoaded', () => {
     // Auto-select zone on booking page if redirected from Pricing Page
     const zoneSelect = document.getElementById('zone');
@@ -48,12 +45,35 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.removeItem('selectedZone');
     }
 
-    // Contact form submission handling
+    // Contact Form Submission Handler
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            showCustomAlert('Thank you for contacting Cyber Cafe! We will get back to you shortly.', 'Message Sent');
+
+            const name = document.getElementById('contact-name').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
+            const subject = document.getElementById('contact-subject').value.trim();
+            const message = document.getElementById('contact-message').value.trim();
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            const newContactMsg = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                subject: subject,
+                message: message,
+                date: dateStr
+            };
+
+            // Save to LocalStorage
+            const existingMessages = JSON.parse(localStorage.getItem('cyberCafeMessages')) || [];
+            existingMessages.unshift(newContactMsg);
+            localStorage.setItem('cyberCafeMessages', JSON.stringify(existingMessages));
+
+            showCustomAlert('Thank you for reaching out! Your message has been received and forwarded to our Admin team.', 'Message Received');
             contactForm.reset();
         });
     }
